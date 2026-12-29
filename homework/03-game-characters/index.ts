@@ -12,6 +12,36 @@
 // 80
 
 // Write the classes Character, Warrior and Mage here.
+class Character {
+    protected health: number = 100;
+    protected power: number = 10;
+
+    constructor(public name: string) { }
+
+    attack(other: Character): void {
+        other.hit(this.power);
+    }
+
+    hit(damage: number): void {
+        this.health -= damage;
+    }
+
+    get hp(): number {
+        return this.health;
+    }
+}
+
+class Warrior extends Character {
+    protected override power: number = 20;
+
+    override hit(damage: number): void {
+        super.hit(damage / 2);
+    }
+}
+
+class Mage extends Character {
+    protected override power: number = 30;
+}
 
 const warrior = new Warrior("Bor");
 const mage = new Mage("Lia");

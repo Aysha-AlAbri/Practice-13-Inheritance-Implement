@@ -11,7 +11,7 @@
 // User Ana (admin: edit, delete)
 
 class User {
-  constructor(public name: string) {}
+  constructor(public name: string) { }
 
   describe(): string {
     return "User " + this.name;
@@ -19,6 +19,14 @@ class User {
 }
 
 // Write the class Admin here.
+class Admin extends User {
+  constructor(name: string, public permissions: string[]) {
+    super(name);
+  }
+  override describe(): string {
+    return super.describe() + ` (admin: ${this.permissions.join(', ')})`;
+  }
+}
 
 const people: User[] = [new User("Max"), new Admin("Ana", ["edit", "delete"])];
 

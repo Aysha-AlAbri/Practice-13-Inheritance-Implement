@@ -23,6 +23,17 @@ class Vehicle {
 }
 
 // Write the classes Car and Bike here.
+class Car extends Vehicle{
+  override faster(): void{
+    this.speed += 30;
+  }
+}
+class Bike extends Vehicle {
+  override info(): string {
+    return super.info() + " (bike)";
+  }
+}
+
 
 const car = new Car("Opel");
 const bike = new Bike("Trek");
